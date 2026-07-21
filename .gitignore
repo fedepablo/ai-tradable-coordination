@@ -1,0 +1,21 @@
+# Python caches
+__pycache__/
+*.py[cod]
+
+# LaTeX build artifacts (the final PDF is tracked)
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Local packaging and internal planning
+AI_tradable_coordination_replication_*.zip
+PLAN_PAPER1.md
+
+# OS metadata
+.DS_Store
+Thumbs.db
