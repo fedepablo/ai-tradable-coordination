@@ -1,0 +1,12 @@
+variant,constrained_starts_lower,constrained_absorption_deeper,peak_decline_constrained,share_peak_of_total
+baseline,True,True,0.0229,0.07
+psi=0.01,True,True,0.0229,0.069
+psi=0.04,True,True,0.0229,0.07
+chi=1.0,True,True,0.0229,0.069
+chi=4.0,True,True,0.0229,0.071
+dbar=0.20,True,True,0.0229,0.07
+dbar=0.60,True,True,0.0229,0.069
+lam=0.30,True,True,0.0223,0.068
+lam=0.80,True,True,0.0234,0.071
+xi=0.75,True,True,0.0145,0.047
+xi=3.0,True,True,0.1397,0.219

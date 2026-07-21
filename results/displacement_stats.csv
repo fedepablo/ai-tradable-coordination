@@ -1,0 +1,4 @@
+economy,total_displacement,peak_decline,mean_flow_per_unit,excess_cost_factor
+Buffer-rich,0.3362,0.02295,0.01089,1.296
+Constrained,0.329,0.02294,0.01114,1.355
+Smooth benchmark (gamma=0),0.0701,0.01056,0.00459,2.617

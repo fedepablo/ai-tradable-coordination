@@ -1,0 +1,5 @@
+config,b,fold_ia,multiplicity
+"gamma=0 (no cluster), sigma=4",0.0,,False
+"gamma=0.5, sigma=4",0.0,0.79,True
+"gamma=0.5, sigma=2",0.0,,False
+"gamma=0.3, sigma=4",0.0,,False
