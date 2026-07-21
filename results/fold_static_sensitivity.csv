@@ -1,0 +1,8 @@
+variant,ia_star,n_at_fold,fold_exists
+baseline,0.7948,0.0766,True
+alpha=0.60,1.4071,0.0762,True
+alpha=0.80,0.559,0.0767,True
+a_c=0.80,0.5211,0.0816,True
+a_c=1.20,1.2574,0.0723,True
+theta_min=0.01,0.7065,0.0753,True
+theta_min=0.05,0.9145,0.078,True

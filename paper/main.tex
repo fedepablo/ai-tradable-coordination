@@ -1,0 +1,1039 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage[round,authoryear]{natbib}
+\usepackage{caption}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Artificial Intelligence, Tradable Coordination, and Regime Shifts in Open Economies},
+  pdfauthor={Federico Pablo-Martí},
+  pdfsubject={Artificial intelligence, coordination services, and regime shifts in a small open economy},
+  pdfkeywords={artificial intelligence, coordination, tradability, hidden rents, regime shifts, external constraint}
+}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+% Notation (fixed in MODEL_SPEC.md v0.1 -- change there first)
+\newcommand{\Nc}{N_c}
+\newcommand{\Ng}{N_g}
+\newcommand{\Nr}{N_r}
+\newcommand{\Nu}{N_u}
+\newcommand{\ia}{\mathit{IA}}
+\newcommand{\PX}{P_X}
+\newcommand{\sd}{s_d}
+
+\title{Artificial Intelligence, Tradable Coordination,\\ and Regime Shifts in Open Economies}
+\author{Federico Pablo-Mart\'i\thanks{Complex Systems in Social Sciences Research Group, University of Alcal\'a, Spain. Email: \texttt{federico.pablo@uah.es}. ORCID: 0000-0002-0633-6985.}}
+\date{\today}
+
+\begin{document}
+\maketitle
+\onehalfspacing
+
+\begin{abstract}
+\noindent
+Advanced economies employ a substantial share of labor in coordination
+activities---compliance, certification, documentation, intermediation---part of
+which is sustained by institutional requirements rather than technical
+necessity. The factor income earned in that excess is a hidden coordination
+rent. This paper models artificial intelligence as a dual shock in a small open
+economy: it automates institutionally required coordination and simultaneously
+makes coordination services tradable. Without agglomeration effects, the
+quantitative benchmark yields smooth erosion along both margins. With a cluster
+externality of strength $\gamma$ and Armington elasticity $\sigma$, the
+boundary $\gamma(\sigma-1)=1$ exactly classifies when a collapsed coordination
+sector becomes locally absorbing; conditional on an initially viable cluster
+and on erosion strong enough to complete, the unique stable interior branch in
+the quantitative configurations then terminates in a saddle-node and the
+economy tips. Hysteresis is unbounded when all
+coordination is contestable at the margin, and becomes a finite band when an
+essential local component anchors a residual sector. A positive external
+interest burden brings the collapse forward, and the fold compresses
+reallocation in time, which convex adjustment costs penalize. The quantitative
+exercise disciplines the comparative statics; it does not estimate rent
+magnitudes.
+
+\medskip
+\noindent\textbf{Keywords:} artificial intelligence; coordination; tradability; hidden rents; regime shifts; external constraint.
+
+\medskip
+\noindent\textbf{JEL:} F41, J24, O33, D73.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+A large share of employment in advanced service economies consists of
+coordination: compliance, documentation, certification, audit, intermediation,
+and the administrative interfaces between firms, regulators, and households.
+Part of this activity is technically required for production. Another part is
+sustained by institutional requirements that exceed any technical minimum ---
+mandates, credentials, procedural layers, and verification chains that survive
+because institutions demand them, not because output does. The factor income
+earned in that excess is what this paper calls a \emph{hidden coordination
+rent}: it flows through ordinary wages, in ordinary occupations, inside
+ordinary firms, and never appears in any fiscal account.\footnote{This paper
+studies one specific form of implicit redistribution: institutionally sustained
+coordination rents. It does not attempt to cover all forms of
+employment-mediated redistribution or fiscal-social subsidization of
+low-productivity sectors, which are treated in companion work
+\citep{pablomarti2026socialbalance}.}
+
+Artificial intelligence strikes this arrangement twice. First, it automates
+institutionally required coordination: documentation, reporting, verification,
+and administrative interfacing are among the tasks with the highest measured
+exposure to generative AI \citep{eloundou2023gpts,gmyrek2025genai} ---
+exposure being potential, not realized, automation. Second, and less
+noticed, it makes coordination tradable: work that once required physical
+presence, local licensing, or trusted proximity can increasingly be delivered
+remotely and across borders \citep{baldwin2019globotics}. Each shock has been
+studied separately, while their interaction has received less attention. That
+interaction matters: automation shrinks the coordination requirement while tradability
+contests whatever requirement remains. This paper models the pair jointly in a
+small open economy and asks when the resulting erosion of hidden coordination
+rents is gradual and when it is a regime shift.
+
+Three results organize the paper. First, in the quantitative benchmark without
+agglomeration effects, the computed equilibrium correspondence is single-valued
+and erosion is smooth on both margins: coordination employment declines
+continuously in AI capability. In equilibrium, higher
+substitutability need not speed the transition up --- in the baseline the home
+share approaches one as $\sigma$ grows and the tradability response vanishes.
+Second, with a cluster externality of strength $\gamma$ in domestic
+coordination and an Armington elasticity $\sigma$ between domestic and
+imported coordination, the boundary $\gamma(\sigma-1)=1$ exactly classifies
+when a collapsed coordination sector is locally absorbing. Conditional on an
+initially viable cluster, erosion strong enough to complete, and exhaustion of
+stable interior equilibria by the connected cluster branch, that branch then
+terminates in a saddle-node and the economy tips;
+recovery demands far more than retracing the shock. In the benchmark, where
+every unit of coordination is contestable at the margin, no reversal of
+fundamentals restores the cluster; with an essential local component of size
+$\mu$, hysteresis becomes a finite band whose width shrinks in $\mu$ --- and
+$\mu$ is itself the kind of parameter AI erodes. Third, a heavier external
+interest burden brings the collapse forward --- the channel runs through
+domestic absorption, and the debt-elastic premium maps external positions
+into that burden --- and because the fold compresses reallocation in time,
+convex adjustment costs penalize the tipping path relative to smooth erosion.
+
+The paper is deliberately narrow. It does not measure hidden coordination
+rents; Section~\ref{sec:measurement} argues that the object is constitutively
+opaque --- the same workers and occupations supply both the technical and the
+institutionally sustained component, so the rent is defined by a counterfactual
+that occupational data cannot isolate. Nor does the paper study the political
+economy of institutional adjustment, the welfare state, or the broader social
+functions of employment; those questions belong to the companion paper. What
+this paper contributes is the mechanism: a precise local-absorption criterion,
+conditions for tipping, and a quantitative comparison with smooth erosion.
+
+Section~\ref{sec:lit} locates the paper in four literatures.
+Section~\ref{sec:model} sets out the model and defines the rent.
+Section~\ref{sec:results} states the formal results.
+Section~\ref{sec:quant} disciplines them quantitatively.
+Section~\ref{sec:measurement} develops the measurement argument.
+Section~\ref{sec:dynamics} adds transition dynamics with endogenous external
+finance. Section~\ref{sec:conclusion} concludes. Proofs are in
+Appendix~\ref{app:proofs}.
+
+\section{Related Literature}\label{sec:lit}
+The paper draws on four strands. The first is the task-based economics of
+automation and its application to AI. The canonical framework studies which
+tasks machines displace and which they complement
+\citep{acemoglu2018artificial,acemoglu2025simple}, and the exposure literature
+shows that generative AI concentrates on clerical, administrative, and
+professional tasks \citep{felten2023language,eloundou2023gpts,gmyrek2025genai},
+with realized workplace gains documented experimentally
+\citep{brynjolfsson2025genaiwork}. This paper takes from that work the
+automation margin $\theta'(\ia)<0$, but asks a different question: not how much
+labor AI displaces, but what happens to the institutionally sustained component
+of the displaced income. Closest in substance,
+\citet{acemoglu2026rentdissipation} study automation dissipating labor rents
+defined as wages above workers' outside options; the object here is
+deliberately different --- income routed through institutionally required
+employment at a common wage, a wage bill rather than a wage premium --- and
+Definition~\ref{def:rent} makes the distinction explicit.
+
+The second strand is trade in tasks and the tradability of services.
+\citet{grossman2008trading} model offshoring as trade in tasks;
+\citet{blinder2013offshorability} and \citet{gervais2019tradability} measure
+which service tasks can be delivered remotely; \citet{baldwin2019globotics}
+argues that digital technology turns service work into telemigration, and
+\citet{ide2026knowledge} study the impact of AI on global knowledge work and
+its cross-border reallocation. This paper takes from that literature the
+tradability margin $\tau'(\ia)<0$ and embeds it in an Armington structure, so
+that the substitutability of foreign coordination ($\sigma$) becomes one of
+the two parameters governing the regime boundary.
+
+The third strand is the small-open-economy tradition with financing frictions.
+The debt-elastic interest premium of \citet{schmittgrohe2003closing} is the
+standard device for closing such models; here it acquires economic content
+rather than technical convenience: the convexity of the premium is what
+transmits the external position into the \emph{timing} of the coordination
+collapse (Proposition~\ref{prop:external}).
+
+The fourth strand concerns coordination, clusters, and hysteresis.
+\citet{garicano2000hierarchies} and \citet{garicano2006organization}
+microfound the demand for coordination in knowledge hierarchies --- the reason
+$\theta>0$ exists at all. Why the \emph{excess} requirement persists is a
+political-economy question the model does not answer; its natural foundations
+lie in occupational licensing \citep{kleiner2013licensing} and in the
+economics of regulation as entry protection \citep{stigler1971theory}. The
+bifurcation structure of the model is a direct
+descendant of the new economic geography: the interaction of an agglomeration
+externality with trade-cost-sensitive substitution generating tipping and
+multiple equilibria is the core-periphery logic of
+\citet{krugman1991increasing} and \citet{fujita1999spatial}, and the
+hysteresis logic descends from \citet{baldwinkrugman1989persistent}. The
+mathematics is deliberately not new; the contribution is the transplant. What
+is new is (i) the object --- institutionally sustained coordination rents
+rather than manufacturing location; (ii) the shock --- AI moving the
+automation and tradability margins simultaneously, so the economy travels
+toward the bifurcation along two dimensions at once; (iii) the closed-form
+boundary $\gamma(\sigma-1)=1$ in these primitives, together with its
+qualification by the essential-local share of coordination
+(Proposition~\ref{prop:mu}); and (iv) the external-finance channel that ties
+the timing of collapse to the balance of payments.
+
+\section{Model}\label{sec:model}
+
+\subsection{Environment}
+Consider a small open economy with a unit endowment of labor allocated between a
+tradable goods sector and a domestic coordination-services sector, $\Ng + \Nc = 1$,
+with a common wage $w$ (labor is mobile). The tradable good is the num\'eraire.
+
+\textbf{Goods production.} Output is $Y_g = A_g \Ng^{\alpha}$ with $\alpha\in(0,1)$;
+the decreasing-returns rents $\Pi$ accrue to the representative household.
+
+\textbf{Institutional coordination requirement.} Producing one unit of the good
+requires $\theta$ units of a composite coordination service $X$ (compliance,
+documentation, certification, audit, administrative interface). The requirement
+$\theta=\theta(\ia)$ is strictly decreasing in AI capability $\ia$: AI automates
+institutionally required coordination. The technical minimum is $\theta_{\min}\ge 0$;
+the excess $\theta(\ia)-\theta_{\min}$ is institutionally sustained. We take the
+requirement as a primitive of the institutional environment; microfoundations
+(knowledge hierarchies, credence attributes, regulation as an entry barrier) are
+discussed in Section~\ref{sec:lit} but deliberately not modeled.
+
+Two readings of the automation margin must be distinguished. Here $\theta$ is
+the quantity of \emph{purchased human coordination services} needed to satisfy
+the mandate: AI-based compliance tools let firms satisfy an unchanged legal
+mandate with fewer purchased services --- machine-generated filings, automated
+verification --- so effective $\theta$ falls even when the institutional text
+is constant. Automation that instead raises the productivity $a_c$ of
+coordination \emph{suppliers} is a different shock: it lowers $p_d$ and
+strengthens the home variety. The analysis models the first reading; the
+second is analyzed in Appendix~\ref{app:ac}, where it turns out to erode the
+coordination wage bill more gently while working \emph{against} tipping.
+
+\textbf{Households} spend a share $\eta\in[0,1)$ of income on the coordination
+composite (legal, financial, real-estate services) and $1-\eta$ on goods.
+
+\textbf{Armington composite.} Coordination services are a CES aggregate of the
+domestic and imported varieties \citep{armington1969theory} with elasticity
+$\sigma$ and home weight $\omega$:
+\begin{equation}
+X=\Big[\omega^{1/\sigma}X_d^{\frac{\sigma-1}{\sigma}}
++(1-\omega)^{1/\sigma}X_m^{\frac{\sigma-1}{\sigma}}\Big]^{\frac{\sigma}{\sigma-1}},
+\qquad
+\PX=\big[\omega p_d^{1-\sigma}+(1-\omega)p_m^{1-\sigma}\big]^{\frac{1}{1-\sigma}},
+\end{equation}
+with import price $p_m=\tau(\ia)\,p^{*}$ and iceberg cost $\tau'(\ia)<0$: AI
+raises the tradability of coordination. The home spending share is
+$\sd=\omega p_d^{1-\sigma}/\big(\omega p_d^{1-\sigma}+(1-\omega)p_m^{1-\sigma}\big)$.
+
+\textbf{Domestic coordination production.} Firm-level technology is linear with a
+cluster externality external to the firm:
+$X_d = a_c\,\bar N_c^{\gamma}\,\Nc$, so that competitive pricing gives
+$p_d=w/(a_c \Nc^{\gamma})$ in a symmetric equilibrium. The case $\gamma=0$ (no
+externality) is carried throughout as the benchmark.
+
+\textbf{External block.} Net foreign debt carries a debt-elastic premium
+\citep{schmittgrohe2003closing}, $r(d)=r^{*}+\psi(e^{\chi(d-\bar d)}-1)$. In the
+static core the steady-state interest burden enters as an income drain
+$b\equiv r(d_{ss})d_{ss}$; buffer-rich economies have $b<0$, externally
+constrained ones $b>0$. The full schedule matters only for the transition
+dynamics of Section~\ref{sec:dynamics}.
+
+\subsection{Equilibrium}
+Given $(\ia,b)$, hence $(\theta,p_m)$, an equilibrium is a pair $(\Nc,w)$ such that
+\begin{align}
+w &= \big(1-\theta \PX(w,\Nc)\big)\,\alpha A_g (1-\Nc)^{\alpha-1},
+\label{eq:wage}\\
+\sd\,S_X &= w\,\Nc,
+\qquad\text{where}\quad
+S_X=\theta \PX Y_g+\eta I,
+\quad
+I=(1-\theta \PX)Y_g+w\Nc-b.
+\label{eq:clearing}
+\end{align}
+Equation \eqref{eq:wage} prices labor in goods production net of the compliance
+cost per unit of output; equation \eqref{eq:clearing} clears the domestic
+coordination market in value (payments to coordination labor equal home spending
+on the domestic variety). The trade balance equals $b$ residually. Define the
+excess-demand function
+\begin{equation}
+ED(\Nc;\ia,b)\;=\;\sd\,S_X-w\,\Nc,
+\label{eq:ed}
+\end{equation}
+with $w$ solving \eqref{eq:wage} at each $\Nc$. Interior equilibria are zeros of
+$ED$; stability refers to the adaptive adjustment $\dot \Nc=\xi\,ED$, $\xi>0$.
+
+\begin{definition}[Institutionally sustained coordination wage bill]\label{def:rent}
+Fix a connected stable branch of equilibria. Define
+$\Nr(\ia)\equiv \Nc\big(\theta(\ia),\tau(\ia)\big)-\Nc\big(\theta_{\min},\tau(\ia)\big)$,
+both terms evaluated on that branch, and $W(\ia)\equiv w(\ia)\,\Nr(\ia)$, with
+$w(\ia)$ the factual equilibrium wage. $\Nr$ is coordination employment
+sustained by the institutional requirement in excess of its technical minimum,
+holding tradability fixed; $W$ is the flow of labor income routed through it.
+\end{definition}
+
+\begin{remark}\label{rem:rentterm}
+$W$ is a wage bill, not a rent in the sense of a wage premium over outside
+options: with a common wage and frictionless mobility no individual premium
+exists. This distinguishes the object from the automation-eroded rents of
+\citet{acemoglu2026rentdissipation}, which are defined against workers'
+outside options; the two notions are complementary. ``Hidden coordination
+rent'' names the motivating concept; the formal analysis works with $W$.
+\end{remark}
+
+$\Nr$ is defined by a counterfactual: the same workers, occupations, and firms
+supply both components. This is the formal statement of the measurement problem
+developed in Section~\ref{sec:measurement}.
+
+\section{Equilibrium and Regime Shifts}\label{sec:results}
+
+\begin{assumption}\label{ass:basic}
+$\sigma>1$; $\alpha,\omega\in(0,1)$; $\eta\in[0,1)$; $\gamma\ge 0$;
+$\theta(\ia)\bar P(\ia)<1$ for all $\ia$, where
+$\bar P\equiv(1-\omega)^{\frac{1}{1-\sigma}}p_m$ is the import-only price index;
+and $(1-\theta\bar P)A_g-b>0$.
+\end{assumption}
+
+\begin{lemma}[Wage determination]\label{lem:wage}
+For every $\Nc\in(0,1)$ there is a unique $w(\Nc)\in(0,\alpha A_g(1-\Nc)^{\alpha-1})$
+solving \eqref{eq:wage}. The map $\Nc\mapsto w(\Nc)$ is $C^1$ and strictly
+increasing, and $\partial w/\partial\theta<0$, $\partial w/\partial p_m<0$.
+\end{lemma}
+
+\begin{lemma}[Corner asymptotics]\label{lem:corner}
+Let $\gamma>0$. As $\Nc\downarrow 0$: $w\to w_0=(1-\theta\bar P)\alpha A_g$,
+$S_X\to \bar S=\theta\bar P A_g+\eta\big[(1-\theta\bar P)A_g-b\big]>0$, and
+$\sd=\kappa \Nc^{\gamma(\sigma-1)}(1+o(1))$ with
+$\kappa=\frac{\omega}{1-\omega}\big(\tfrac{w_0}{a_c p_m}\big)^{1-\sigma}>0$. Hence
+\begin{equation}
+ED(\Nc)=\kappa\bar S\,\Nc^{\gamma(\sigma-1)}-w_0\Nc+o\big(\max\{\Nc^{\gamma(\sigma-1)},\Nc\}\big).
+\label{eq:cornered}
+\end{equation}
+\end{lemma}
+
+\begin{proposition}[Classification of the tipped regime]\label{prop:corner}
+Under Assumption~\ref{ass:basic} with $\gamma>0$:
+(i) if $\gamma(\sigma-1)<1$, then $ED>0$ on a neighborhood of zero: the collapsed
+regime is not locally absorbing, and a coordination sector regrows from
+arbitrarily small scale;
+(ii) if $\gamma(\sigma-1)>1$, then $ED<0$ on a neighborhood of zero: $\Nc=0$ is
+locally absorbing under adaptive adjustment;
+(iii) at $\gamma(\sigma-1)=1$ the classification is governed by the sign of
+$\kappa\bar S-w_0$.
+\end{proposition}
+
+The product $\gamma(\sigma-1)$ is the paper's key statistic: the strength of
+the cluster externality times the substitutability of foreign coordination.
+It classifies the local absorption of the collapsed regime exactly ---
+neither force alone makes collapse self-sustaining; their product does.
+Absorption is necessary but not sufficient for a regime shift along the AI
+path: Proposition~\ref{prop:fold} adds the two conditions under which the
+interior branch actually terminates.
+
+\begin{proposition}[Existence; benchmark uniqueness]\label{prop:exist}
+For $\gamma=0$ an interior equilibrium exists. If, in addition, $\eta=0$ and
+$\sigma(1-\sd)>1$ at every candidate equilibrium, it is unique.
+\end{proposition}
+
+\begin{remark}\label{rem:unique}
+No analytical uniqueness claim is made for $\eta>0$. Numerically, across all
+280 parameter cells of the sensitivity sweep in Section~\ref{sec:quant},
+multiplicity of interior equilibria arises \emph{only} in configurations with
+$\gamma(\sigma-1)>1$: whenever the corner is not absorbing, the computed
+equilibrium correspondence is single-valued at every $\ia$.
+\end{remark}
+
+Define
+\begin{equation}
+\bar\eta \;\equiv\; \inf_{\text{stable branch}}
+\frac{Y_g}{\,Y_g+\Nc\, m\,},
+\qquad m\equiv\alpha A_g(1-\Nc)^{\alpha-1}.
+\label{eq:etabar}
+\end{equation}
+
+\begin{proposition}[Erosion along a stable branch]\label{prop:erosion}
+For $\eta\in[0,\bar\eta)$, at any stable interior equilibrium,
+\[
+\frac{d\Nc}{d\ia}
+=-\frac{ED_\theta\,\theta'(\ia)+ED_{p_m}\,\tau'(\ia)p^{*}}{ED_{\Nc}}<0,
+\]
+with $ED_\theta>0$ and $ED_{p_m}>0$: both the automation margin ($\theta'<0$)
+and the tradability margin ($\tau'<0$) erode coordination employment.
+\end{proposition}
+
+\begin{remark}\label{rem:wagebill}
+The proposition signs the employment response on every stable branch,
+including the $\theta_{\min}$-counterfactual branch, where only the
+tradability margin operates. The wage bill $W$ of Definition~\ref{def:rent}
+is the difference of two such branches times the factual wage; its
+monotonicity is not claimed.
+\end{remark}
+
+\begin{remark}\label{rem:etabar}
+The bound \eqref{eq:etabar} is explicit and slack. Since $w<m$, the denominator
+overstates income by replacing the coordination wage bill $w\Nc$ with $\Nc m$;
+$\bar\eta$ therefore exceeds the goods-sector share of a gross income measure.
+In the baseline parametrization $\bar\eta\approx0.79$.
+\end{remark}
+
+\begin{remark}[Speed in the smooth benchmark]\label{rem:speed}
+For $\gamma=0$, $\Nc(\ia)$ is continuous along every regular connected stable
+branch by the implicit function theorem. Proposition~\ref{prop:exist} ensures
+existence but, when $\eta>0$, does not establish global uniqueness or rule out
+folds; the single-valued smooth path is a property of the quantitative
+benchmark documented in Section~\ref{sec:quant}. Conditional on prices, the
+home-share semielasticity with respect to the import price is
+$(\sigma-1)\sd(1-\sd)$. This is a partial response and does \emph{not}
+transfer to the equilibrium path, because $\sd$ is itself endogenous to
+$\sigma$: in the baseline parametrization the equilibrium tradability response
+of $\Nc$ \emph{declines} with $\sigma$, as the home share approaches one and
+the $\sd(1-\sd)$ factor vanishes (Section~\ref{sec:quant}). No claim of
+arbitrarily fast smooth transitions is made.
+\end{remark}
+
+\begin{proposition}[Regime shift and big-push hysteresis]\label{prop:fold}
+Let $\eta\in[0,\bar\eta)$, $\gamma(\sigma-1)>1$, and suppose (a) a stable
+interior (cluster) equilibrium
+exists at $\ia=0$; (b) erosion completes, in the sense that no stable interior
+equilibrium exists in a neighborhood of $\ia=1$; and (c) the maximal connected
+stable branch $\mathcal C$ issuing from the initial cluster exhausts the stable
+interior equilibria along the AI path. Define
+$\ia^{*}\equiv\sup\operatorname{proj}_{\ia}\mathcal C$. Then
+$\ia^{*}\in(0,1)$; the equilibrium path on $\mathcal C$ is continuous on
+$[0,\ia^{*})$ and jumps to the corner at $\ia^{*}$ (generically a saddle-node).
+Moreover, the corner is
+locally absorbing at \emph{every} $\ia$, so reducing $\ia$ below $\ia^{*}$ does
+not restore the cluster: recovery requires a coordinated displacement of $\Nc$
+above the unstable threshold $N^{U}(\ia)$.
+\end{proposition}
+
+Condition (c) is a branch-exhaustion condition, not a consequence of the local
+absorption boundary. It is verified numerically for every quantitative path
+reported below. Without it, the proposition still establishes termination of
+the connected cluster branch, but not that a disconnected interior attractor
+is absent after that termination.
+
+In this benchmark --- where every unit of coordination is contestable at the
+margin --- hysteresis is stronger than in exchange-rate beachhead models
+\citep{baldwinkrugman1989persistent}: reversal of fundamentals alone never
+suffices. Proposition~\ref{prop:mu} below qualifies this: with an essential
+local component of coordination the band of hysteresis becomes finite, though
+it remains wide when that component is small.
+
+\begin{proposition}[External constraint and the timing of collapse]\label{prop:external}
+Let $\eta\in(0,\bar\eta)$ and let $\ia^{*}(b)$ be a regular fold. Then
+\[
+\frac{d\,\ia^{*}}{d\,b}=-\frac{ED_b}{ED_{\ia}}\Big|_{\text{fold}}<0,
+\qquad ED_b=-\sd\,\eta<0 .
+\]
+Externally constrained economies ($b>0$) tip strictly earlier than buffer-rich
+ones ($b<0$), and coordination employment sustainable on the cluster branch is
+bounded above by a decreasing function of the external burden.
+\end{proposition}
+
+The result isolates the burden channel: only $b$ and $\eta$ enter, and with
+$\eta=0$ the channel closes --- household demand for coordination is the
+conduit, which makes the calibration of $\eta$ a central assumption rather
+than a detail. The premium schedule matters through the mapping $b=r(d)d$:
+its convexity governs how strongly external debt positions translate into
+burdens and, in Section~\ref{sec:dynamics}, how the burden evolves along the
+path. It plays no role in the static sign.
+
+\subsection{Robustness: essential local coordination}\label{sec:mu}
+The baseline treats every unit of coordination as contestable at the margin.
+Suppose instead that a share $\mu\in(0,1)$ of the requirement must be met with
+the domestic variety --- compliance that demands physical presence, local
+licensing, or jurisdictional standing. The unit compliance cost becomes
+$\theta[(1-\mu)\PX+\mu p_d]$ and the domestic market-clearing condition gains
+the term $\mu\theta p_d Y_g$.
+
+\begin{proposition}[Essential local coordination]\label{prop:mu}
+Let $\mu>0$ and $\gamma(\sigma-1)>1$. Then:
+(i) the collapsed corner is no longer absorbing: $ED>0$ for all $\Nc$
+sufficiently small, and the tipped regime is a low interior equilibrium
+$N^{L}>0$ rather than $\Nc=0$;
+(ii) if the bistable structure of Proposition~\ref{prop:fold} exists at
+$\mu=0$, it persists for $\mu$ sufficiently small, with the low equilibrium
+$N^{L}$ replacing the corner as the tipped regime.
+\end{proposition}
+
+What the proposition establishes is the disappearance of the absorbing corner
+and the local persistence of multiplicity. Whether reversal restores the
+cluster within the feasible range --- that is, whether a lower fold
+$\ia^{**}$, at which the low and middle roots merge, lies inside the domain
+--- and how the resulting band $[\ia^{**},\ia^{*}]$ varies with $\mu$ are
+quantitative questions. Section~\ref{sec:quant} answers them numerically: the
+band is finite, narrows rapidly as $\mu$ grows, and vanishes at a finite
+$\bar\mu(\gamma,\sigma)$ that is strongly positively associated with, but is
+not determined by, $\gamma(\sigma-1)$; the benchmark
+irreversibility is the $\mu\to0$ limit. Two readings follow. First, the
+essential-local share
+is a structural stabilizer: economies whose coordination is anchored in
+jurisdiction and presence are harder to tip. Second --- and less comfortably
+--- $\mu$ is itself the kind of parameter AI erodes: remote compliance,
+digital verification, and machine-readable regulation all reduce the share of
+coordination that must remain local. The technology moves the economy along
+$\ia$ \emph{and} shrinks the stabilizer that bounds the damage.
+
+\subsection{Reallocation costs}\label{sec:incidence}
+With a common wage and frictionless mobility, displaced coordination workers
+reallocate at no individual loss, and one might conclude that the regime shift
+is distributionally innocuous. Two observations say otherwise. First, the
+collapse reallocates the wage bill discontinuously: the flow of income
+channelled through coordination employment, $w\Nc$, drops at the fold. The
+representative-household model does not identify the incidence of the
+counterpart gains. Second, and independent of who eventually gains, the \emph{speed}
+of displacement is itself welfare-relevant once reallocation is costly.
+
+\begin{proposition}[Cost of concentrated displacement]\label{prop:incidence}
+Let a path of gross reallocation flows $f_t\ge0$, $t=1,\dots,T$, absorb total
+displacement $D=\sum_t f_t$, with per-period adjustment cost $c(f_t)$, $c$
+strictly convex, $c(0)=0$. Among all paths with total $D$, aggregate cost
+$\sum_t c(f_t)$ is uniquely minimized by the constant path $f_t=D/T$. Any path
+that concentrates displacement --- as a sufficiently rapid post-fold path
+does --- bears
+strictly higher adjustment cost than a smooth path absorbing the same total.
+\end{proposition}
+
+The content is not the (elementary) proof but the pairing with
+Proposition~\ref{prop:fold}: the fold does not merely relocate labor, it
+compresses the relocation in time. In the transition module of
+Section~\ref{sec:dynamics}, displacement flows are measured as employment
+declines only, $f_t=\max\{N_{c,t-1}-N_{c,t},0\}$, with each path started at
+its own static equilibrium. Totals differ across regimes --- the fold
+configuration eventually sheds its entire coordination sector ($0.34$ of the
+labor force) while the smooth benchmark sheds $0.07$ --- so the comparable
+object is the per-unit pace $\sum_t f_t^{2}/\sum_t f_t$: under quadratic
+per-period costs $c(f)=f^{2}$, this statistic \emph{is} the total adjustment
+cost per unit displaced. It is $2.4$ times higher in the fold configuration
+($0.011$ against $0.0046$), and the peak per-period decline is $2.2$ times
+higher ($0.023$ against $0.011$). Whether the fold shows up as a spike or as
+a faster sustained slide depends on reallocation frictions: at the baseline
+sluggish adjustment the peak period absorbs $7$ percent of total
+displacement, rising to $22$ percent at twice the baseline adjustment speed
+(\texttt{dynamics\_sensitivity.csv}). If adjustment costs --- search
+congestion, retraining bottlenecks, local demand spillovers --- are convex in
+the flow, the cost per displaced worker is governed by the regime, not only
+by the total volume of displacement; the burden falls on those displaced in
+the fastest phase of the decline.
+
+\section{Computational Illustration}\label{sec:quant}
+The quantitative exercise is designed to discipline the comparative statics,
+not to estimate the magnitude of hidden coordination rents. The baseline
+parametrization (Table~\ref{tab:params}) is deliberately plain, and AI
+capability is normalized to $\ia\in[0,1]$.
+
+\begin{table}[t]
+\centering
+\caption{Baseline parametrization}
+\label{tab:params}
+\begin{tabular}{lll}
+\toprule
+Symbol & Value & Interpretation \\
+\midrule
+$\alpha$ & 0.70 & curvature of goods production \\
+$A_g$, $a_c$, $p^{*}$ & 1 & normalizations \\
+$\omega$ & 0.70 & home weight in the coordination composite \\
+$\eta$ & 0.15 & household expenditure share on coordination \\
+$\theta_0 \to \theta_{\min}$ & $0.12 \to 0.03$ & requirement path, $\theta(\ia)=\theta_{\min}+(\theta_0-\theta_{\min})e^{-1.2\,\ia}$ \\
+$\tau_0$ & 2.0 & initial trade cost, $\tau(\ia)=1+(\tau_0-1)e^{-2.5\,\ia}$ \\
+$b$ & 0 & external interest burden (varied in Figure~\ref{fig:foldb}) \\
+$\gamma$, $\sigma$ & varied & the two parameters of the regime boundary \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:corresp} traces the full equilibrium correspondence.
+Without the externality ($\gamma=0$, $\sigma=4$), coordination employment
+declines smoothly from 29.5\% to 22.3\% of the labor force as $\ia$ runs from
+0 to 1: erosion on both margins, no drama. With $\gamma=0.5$ and $\sigma=4$
+--- so $\gamma(\sigma-1)=1.5>1$ --- the same economy displays the saddle-node
+structure of Proposition~\ref{prop:fold}: a stable cluster branch, an unstable
+middle branch, and a collapse at $\ia^{*}=0.79$ from $\Nc\approx0.10$ to the
+corner. The two intermediate panels show the knife-edge logic of
+Proposition~\ref{prop:corner}: at $\gamma=0.5,\sigma=2$ and at
+$\gamma=0.3,\sigma=4$ --- both with $\gamma(\sigma-1)<1$ --- the fold
+disappears and the path is again continuous, even though each economy has
+either a strong externality or high substitutability. In these panels, neither
+force alone tips the economy; their interaction does.
+
+The benchmark panels also discipline intuition about speed. The maximal
+tradability-driven $|d\Nc/d\ia|$ at $\gamma=0$, computed holding $\theta$
+fixed, \emph{falls} from $0.053$ at $\sigma=2$ to $0.0006$ at $\sigma=16$,
+while the equilibrium home share at the maximum rises from $0.87$ to $0.999$
+(\texttt{sigma\_response.csv}): higher substitutability concentrates
+spending on the cheaper domestic variety and shuts the response down
+(Remark~\ref{rem:speed}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../results/figures/fig_correspondence.pdf}
+\caption{Equilibrium correspondence in $(\ia,\Nc)$ space. Green: stable
+equilibria; red: unstable. Top right: fold configuration
+($\gamma(\sigma-1)=1.5$), collapse at $\ia^{*}=0.79$.}
+\label{fig:corresp}
+\end{figure}
+
+Figure~\ref{fig:threshold} maps fold existence against the local-absorption
+boundary across 280 $(\gamma,\sigma)$ cells and seven variants (baseline;
+logistic instead of exponential $\theta,\tau$ paths; $\omega\in\{0.6,0.8\}$;
+$\eta=0.25$; $\tau_0=1.6$; $\theta_0=0.18$). Because absorption of the corner
+is necessary but not sufficient for a fold, cells above the curve need not
+fold: 16 of 280 do not, and each is accounted for by the side conditions of
+Proposition~\ref{prop:fold}: either the unstable root lies below the numerical
+grid floor near the knife-edge (bistability confirmed at finer resolution), or
+bistability persists beyond $\ia=1$ (erosion does not complete within the
+normalized range, condition (b)), or no cluster equilibrium exists even at
+$\ia=0$ (condition (a): with $\tau_0=1.6$, $\gamma=0.9$, $\sigma=6$ the
+economy starts already tipped). No cell below the curve folds, and no cell
+contradicts the local classification of Proposition~\ref{prop:corner}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{../results/figures/fig_threshold.pdf}
+\caption{Fold existence in the $(\gamma,\sigma)$ plane, baseline
+parametrization, against the local-absorption boundary $\sigma=1+1/\gamma$
+(Proposition~\ref{prop:corner}). Above the curve the collapsed corner is
+absorbing; a fold additionally requires the side conditions of
+Proposition~\ref{prop:fold}.}
+\label{fig:threshold}
+\end{figure}
+
+Finally, the external burden shifts the collapse point exactly as
+Proposition~\ref{prop:external} predicts. Solving the tangency system
+$ED=0$, $ED_{\Nc}=0$ directly, with numerical continuation in $b$, yields
+$\ia^{*}$ falling strictly monotonically from $0.8145$ at $b=-0.04$ to
+$0.7477$ at $b=0.10$ (Figure~\ref{fig:foldb};
+\texttt{fold\_tangency\_by\_b.csv}). The magnitude is modest in the
+baseline --- the point of the exercise is the sign and the monotonicity. The
+fold itself survives one-at-a-time perturbations of $\alpha$, $a_c$, and
+$\theta_{\min}$ (\texttt{fold\_static\_sensitivity.csv}), but its
+location is genuinely quantitative: $\ia^{*}$ ranges from $0.52$ at
+$a_c=0.8$ to beyond the normalized range at $\alpha=0.6$ or $a_c=1.2$ ---
+in which case no collapse occurs within $[0,1]$, condition (b) of
+Proposition~\ref{prop:fold} again. The absorption boundary is analytic;
+where the fold lands is not.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{../results/figures/fig_fold_by_b.pdf}
+\caption{The tipping point $\ia^{*}$ as a function of the external interest
+burden $b$, fold configuration ($\gamma=0.5$, $\sigma=4$).}
+\label{fig:foldb}
+\end{figure}
+
+Figure~\ref{fig:hysteresis} quantifies Proposition~\ref{prop:mu}. In a strong
+externality configuration ($\gamma=0.6$, $\sigma=5$, so
+$\gamma(\sigma-1)=2.4$), raising the essential-local share $\mu$ from zero
+transforms the unbounded hysteresis of the benchmark into a finite band
+$[\ia^{**},\ia^{*}]$: $[0.18,\,0.39]$ at $\mu=0.01$, $[0.30,\,0.40]$ at
+$\mu=0.03$, $[0.36,\,0.40]$ at $\mu=0.05$, with bistability disappearing
+shortly beyond. In the weaker baseline configuration ($\gamma(\sigma-1)=1.5$)
+bistability collapses between $\mu=0.02$ and $\mu=0.025$
+(\texttt{mu\_scan\_baseline.csv}). Mapping $\bar\mu$ over the fold
+region by bisection (\texttt{mu\_bar\_sweep.csv}; the bistable
+$\ia$-window shrinks to a point at $\bar\mu$, so vanishing points carry a
+grid-resolution uncertainty of roughly $\pm0.005$) confirms the pattern:
+$\bar\mu$ rises from below $0.01$ near the knife-edge to $\approx0.16$ at
+$\gamma(\sigma-1)=4$, with a Spearman rank correlation of $0.94$ between
+$\bar\mu$ and $\gamma(\sigma-1)$. Closeness to the threshold and exposure to
+the essential-local share compound. The map of tipping risk is
+therefore two-dimensional --- how far the economy sits above
+$\gamma(\sigma-1)=1$, and how little of its coordination is anchored in local
+presence.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{../results/figures/fig_hysteresis.pdf}
+\caption{Essential local coordination and the hysteresis band
+($\gamma=0.6$, $\sigma=5$). Dashed line: upper fold $\ia^{*}$; dotted line:
+lower fold $\ia^{**}$. At $\mu=0$ the reversal band is unbounded; it narrows
+as $\mu$ grows.}
+\label{fig:hysteresis}
+\end{figure}
+
+\section{The Measurement Frontier}\label{sec:measurement}
+The natural empirical question --- how large is $\Nr$? --- has no direct
+answer, and the model explains why. Definition~\ref{def:rent} constructs the
+rent from a counterfactual: coordination employment at the technical minimum
+$\theta_{\min}$, holding tradability fixed. The same workers, in the same
+occupations, inside the same firms, supply both the technical and the
+institutionally sustained component. No occupational classification, however
+fine, partitions them. This opacity is not a defect of the data; it is a
+property of the object. An implicit transfer that were cleanly visible in
+national accounts would already be explicit.
+
+What observables can do is inform and test. Within the model, the import
+penetration of digitally deliverable services identifies the home share
+$\sd$, and exposure-weighted employment shares constructed from occupational
+AI-exposure indices \citep{gmyrek2025genai} measure where the pressure falls;
+outside the model, conditional wage premia and service-sector markups speak
+to the rent-like character of coordination income, though the present
+framework --- with a common wage and competitive suppliers --- does not
+generate them and makes no claim to bound $W$ with them. The companion paper
+\citep{pablomarti2026socialbalance} builds the exposure mapping for the
+European Union. The model does deliver testable implications that require
+observing neither $\Nr$ nor $W$: (i) the two margins differ in composition
+--- episodes driven by tradability show rising coordination-service imports
+alongside declining domestic coordination employment, whereas pure automation
+compresses demand without import substitution, so the import share separates
+the margins; (ii) in the bistable region, erosion is asymmetric around
+collapse episodes --- gradual before, with no recovery upon partial reversal
+of the shock afterwards; and (iii) conditional on exposure, economies
+carrying heavier external burdens reach the fold earlier
+(Proposition~\ref{prop:external}). These are qualitative predictions of the
+mechanism, not of any particular parametrization.
+
+\section{Transition Dynamics and External Buffers}\label{sec:dynamics}
+The static analysis treats the external burden $b$ as a parameter. This
+section endogenizes it. Debt evolves as $d_{t+1}=(1+r_t)d_t-TB_t$ with the
+debt-elastic premium $r_t=r^{*}+\psi(e^{\chi(d_t-\bar d)}-1)$ of
+\citet{schmittgrohe2003closing}; absorption follows the reduced-form rule
+$A_t=\lambda A_{t-1}+(1-\lambda)(GDP_t-r_td_t)$, initialized at disposable
+income, with $TB_t=GDP_t-A_t$. This is a partial-adjustment rule, not an Euler
+equation, so
+the module is an illustration of the burden channel, not an estimated model
+--- and coordination employment reallocates sluggishly,
+$N_{c,t+1}=N_{c,t}+\xi\,ED_t$. One period is interpreted as one year. The
+baseline uses $r^{*}=0.03$, $\psi=0.02$, $\chi=2$, $\lambda=0.60$ for the
+absorption partial-adjustment coefficient, $\xi=1.5$, and $T=41$ periods. Two
+economies face the same technology path
+$\ia_t=1-e^{-t/12}$, the same preferences, and the same premium schedule
+($\bar d=0.4$), in the fold configuration ($\gamma=0.5$, $\sigma=4$); they
+differ \emph{only} in initial net foreign debt: a buffer-rich economy
+($d_0=-0.3$) and a constrained one ($d_0=0.8$). Each path starts at its own
+static equilibrium.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../results/figures/fig_transition.pdf}
+\caption{Transition dynamics under a common AI path and a common premium
+schedule ($\bar d=0.4$). The two economies differ only in initial net foreign
+debt.}
+\label{fig:transition}
+\end{figure}
+
+Figure~\ref{fig:transition} reports the paths. Three features stand out.
+First, the burden operates before any dynamics: the constrained economy's
+initial cluster equilibrium is already smaller ($\Nc(0)=0.329$ against
+$0.336$) and its path stays uniformly lower --- the static channel
+$ED_b=-\sd\eta$ of Proposition~\ref{prop:external} at work. Second, the same
+burden holds absorption persistently lower, with a trough $5.7$ percent deeper
+($0.817$ against $0.866$): the decline arrives poorer where buffers are thin.
+Third, and most instructive, the realized path contains no jump: the
+quasi-static cluster branch ceases to exist at $\ia^{*}\approx0.79$ ---
+reached around $t\approx19$ --- yet adaptive reallocation turns the
+disappearance of the equilibrium into a sustained slide, with coordination
+employment still visibly positive a decade later. The discontinuity is in the
+equilibrium set, not necessarily in the observed path: an economy can look
+stable, and adjust gradually, well after the configuration sustaining that
+stability has ceased to exist.
+
+These conclusions are robust to one-at-a-time perturbations of the dynamic
+parameters $\psi$, $\chi$, $\bar d$, $\lambda$, and $\xi$
+(\texttt{dynamics\_sensitivity.csv}): in all eleven variants the
+constrained economy starts with the smaller cluster and suffers the deeper
+absorption trough. The reallocation speed $\xi$ governs only how concentrated
+the decline looks, as discussed in Section~\ref{sec:incidence}.
+
+\section{Conclusion}\label{sec:conclusion}
+This paper has modeled artificial intelligence as a dual shock to
+institutionally sustained coordination: it automates the requirement and makes
+its remainder tradable. The central result is a sharp boundary for local
+absorption. When the product of the cluster externality and the Armington
+substitutability is below one, a collapsed coordination sector cannot sustain
+itself. In the benchmark computation, this case produces a single-valued,
+smooth erosion path. Above one, the collapsed regime is locally absorbing,
+and --- provided a viable cluster exists initially, erosion is strong enough
+to complete, and the connected cluster branch exhausts stable interior
+equilibria --- that branch terminates in a saddle-node:
+the economy tips, and recovery demands far more than retracing the shock.
+Irreversibility is exact in the benchmark; with an essential local component
+of coordination the reversal band is finite but wide, and that component is
+itself the kind of parameter AI erodes. A heavier external interest burden
+brings the collapse forward and makes it arrive with thinner absorption. And
+because the fold compresses reallocation in time, the cost per displaced
+worker is governed by the regime, not only by the volume of displacement.
+
+Two features of the analysis deserve emphasis precisely because they concern
+what cannot be seen. The rent itself is constitutively opaque --- defined by a
+counterfactual that no occupational classification isolates --- so the model's
+value is in its testable joint predictions, not in a measurement it cannot
+deliver. And the transition dynamics show that observed stability can outlast
+the equilibrium that generates it by years. Both features counsel against
+inferring robustness from calm.
+
+Two extensions matter. The first is examined in Appendix~\ref{app:ac}:
+modeling automation as productivity growth of coordination \emph{suppliers}
+($a_c$) rather than a lower requirement still erodes the coordination wage
+bill, but strengthens the home variety and shrinks the collapsed regime's
+basin --- the destabilizing content of AI runs through the requirement margin
+and through foreign adoption, not through domestic supplier productivity.
+The second --- endogenizing the essential-local share $\mu(\ia)$, so that the
+technology can drag initially safe economies into the bistable region --- is
+left for future work.
+
+The mechanism formalized here is one half of a larger question. If part of
+what employment does in advanced societies is to distribute income and sustain
+inclusion through structures that AI now erodes, then the speed at which
+states can replace implicit arrangements with explicit ones becomes the
+binding constraint on orderly adjustment. That institutional side --- the
+social functions of employment, the administrative capacity of states, and the
+race between erosion and replacement --- is developed in the companion paper
+\citep{pablomarti2026socialbalance}.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\section{Proofs}\label{app:proofs}
+
+\subsection{Proof of Lemma \ref{lem:wage}}
+Fix $\Nc\in(0,1)$ and write $m\equiv\alpha A_g(1-\Nc)^{\alpha-1}$. Define
+$g(w)=w-(1-\theta\PX(w))m$ with $p_d=w/(a_c\Nc^{\gamma})$. Since $\sigma>1$,
+$\PX$ is continuous and strictly increasing in $p_d$ with $\PX\to0$ as
+$w\downarrow0$ and $\PX\to\bar P$ as $w\to\infty$. Hence $g(0)=-m<0$,
+$g(m)=\theta\PX(m)m>0$, and $g'(w)=1+\theta m\,\partial\PX/\partial w>0$: a unique
+root $w(\Nc)\in(0,m)$ exists, and it is $C^1$ by the implicit function theorem.
+Monotonicity: an increase in $\Nc$ raises $m$ (since $\alpha<1$) and, for
+$\gamma>0$, lowers $p_d$ at given $w$, lowering $\PX$; both shift $g$ down, so
+$w$ rises. For the comparative statics, $\partial g/\partial\theta=\PX m>0$ and
+$\partial g/\partial p_m=\theta m\,\partial\PX/\partial p_m>0$, so
+$\partial w/\partial\theta<0$ and $\partial w/\partial p_m<0$. \hfill$\square$
+
+\subsection{Proof of Lemma \ref{lem:corner}}
+As $\Nc\downarrow0$, $m\to\alpha A_g$ and $p_d=w/(a_c\Nc^\gamma)\to\infty$
+(w is bounded in $(0,\alpha A_g]$), so $\PX\to\bar P$ and \eqref{eq:wage} gives
+$w\to w_0=(1-\theta\bar P)\alpha A_g>0$ by Assumption \ref{ass:basic}. Then
+$Y_g\to A_g$, $I\to(1-\theta\bar P)A_g-b>0$ and $S_X\to\bar S>0$. For the share,
+$\sd=\frac{\omega}{1-\omega}(p_d/p_m)^{1-\sigma}(1+o(1))
+=\kappa\,\Nc^{\gamma(\sigma-1)}(1+o(1))$ using $p_d^{1-\sigma}=(w/a_c)^{1-\sigma}
+\Nc^{\gamma(\sigma-1)}$ and $w\to w_0$. Substituting into \eqref{eq:ed} yields
+\eqref{eq:cornered}. \hfill$\square$
+
+\subsection{Proof of Proposition \ref{prop:corner}}
+Immediate from \eqref{eq:cornered}: for $\gamma(\sigma-1)<1$ the demand term
+dominates as $\Nc\downarrow0$, so $ED>0$ near zero; for $\gamma(\sigma-1)>1$ the
+supply term dominates, so $ED<0$ near zero and $\dot\Nc=\xi ED<0$ pushes any
+sufficiently small sector to the corner; at equality the two terms are of the
+same order and the sign is that of $\kappa\bar S-w_0$. \hfill$\square$
+
+\subsection{Proof of Proposition \ref{prop:exist}}
+For $\gamma=0$, $p_d(0^{+})=w_0/a_c$ is finite, so $\sd(0^{+})\in(0,1)$ and
+$ED(0^{+})=\sd(0^{+})\bar S>0$. As $\Nc\uparrow1$, $m\to\infty$ and
+$w\sim(1-\theta\bar P)m\to\infty$ (since $\PX\to\bar P$ as $w\to\infty$), while
+$Y_g\to0$; then $I\sim w\Nc$ and
+$ED\sim\sd\,\eta\,w\Nc-w\Nc=-(1-\eta\sd)w\Nc\to-\infty$. Existence follows from
+the intermediate value theorem. For uniqueness with $\eta=0$: home-value demand
+is $V_d=\sd S_X=\omega\theta Y_g\,p_d^{1-\sigma}\PX^{\sigma}$, with elasticity
+with respect to $w$ equal to $(1-\sigma)+\sigma\sd=1-\sigma(1-\sd)<0$ under the
+stated condition. Along the equilibrium wage path $w(\Nc)$ is increasing
+(Lemma \ref{lem:wage}) and $Y_g$ is decreasing in $\Nc$, so $V_d$ is strictly
+decreasing while supply $w\Nc$ is strictly increasing: $ED$ crosses zero once.
+\hfill$\square$
+
+\subsection{Proof of Proposition \ref{prop:erosion}}
+At a stable interior equilibrium $ED_{\Nc}<0$, so
+$\mathrm{sign}(d\Nc/d\ia)=\mathrm{sign}(ED_\ia)$ by the implicit function
+theorem. Write $x\equiv\theta m\,\partial_w\PX\ge0$. From Lemma \ref{lem:wage},
+$\partial w/\partial\theta=-\PX m/(1+x)$ and
+$\partial w/\partial p_m=-\theta m\,\partial_{p_m}\PX/(1+x)$.
+
+\emph{(i) $ED_\theta>0$ for $\eta<\bar\eta$.} The total response of the
+compliance price along the induced wage adjustment is
+$d(\theta\PX)/d\theta=\PX\big(1-\tfrac{x}{1+x}\big)=\PX/(1+x)$, so compliance
+spending gains $Y_g\PX/(1+x)>0$, while income responds by
+\[
+\frac{dI}{d\theta}
+=-Y_g\,\frac{d(\theta\PX)}{d\theta}+\Nc\,\frac{\partial w}{\partial\theta}
+=-\frac{\PX}{1+x}\,\big(Y_g+\Nc m\big)<0 .
+\]
+Collecting the two demand terms inside $S_X$ and dropping two positive terms,
+\[
+ED_\theta \;\ge\; \sd\,\frac{\PX}{1+x}\Big[\,Y_g-\eta\,\big(Y_g+\Nc m\big)\Big]
+\;+\;\underbrace{\frac{\partial\sd}{\partial\theta}\,S_X}_{>0}
+\;\underbrace{-\;\Nc\frac{\partial w}{\partial\theta}}_{>0},
+\]
+which is strictly positive whenever $\eta<Y_g/(Y_g+\Nc m)$ --- the bound
+\eqref{eq:etabar}. Here $\partial\sd/\partial\theta>0$ because the induced wage
+decline lowers $p_d$ and $\sigma>1$.
+
+\emph{(ii) $ED_{p_m}>0$ for $\eta<\bar\eta$.} The structure is identical:
+$d\PX/dp_m=\partial_{p_m}\PX/(1+x)>0$, so compliance spending gains
+$\theta Y_g\,\partial_{p_m}\PX/(1+x)$, while
+$dI/dp_m=-\theta\,\partial_{p_m}\PX\,(Y_g+\Nc m)/(1+x)<0$; the same bound
+delivers a positive net demand effect. The direct import-substitution effect
+raises $\sd$ ($\sigma>1$), and the induced wage decline both raises $\sd$
+further and lowers supply. Hence $ED_{p_m}>0$.
+
+With $\theta'<0$ and $\tau'<0$ both terms of $ED_\ia$ are negative, so
+$d\Nc/d\ia<0$ on any stable branch; the same argument with $\theta$ fixed at
+$\theta_{\min}$ signs the counterfactual branch through the $\tau$ channel
+alone. \hfill$\square$
+
+\subsection{Proof of Proposition \ref{prop:fold}}
+Let $\mathcal C$ be the maximal connected set of stable interior equilibria
+containing the cluster equilibrium at $\ia=0$, and let
+$J=\operatorname{proj}_{\ia}\mathcal C$. At every point of $\mathcal C$,
+$ED_{\Nc}<0$, so the implicit function theorem makes $\mathcal C$ locally the
+graph of a $C^1$ function. Because $\mathcal C$ is connected, $J$ is an interval
+containing zero. Condition (b) bounds it away from one; hence
+$\ia^{*}=\sup J\in(0,1)$. Along the branch, Proposition~\ref{prop:erosion}
+gives $d\Nc/d\ia<0$, so it cannot reach the upper boundary. It cannot terminate
+at zero either: Proposition~\ref{prop:corner}(ii) makes $ED<0$ on a punctured
+neighborhood of zero, uniformly on the compact parameter interval traversed
+by the branch. A convergent sequence on $\mathcal C$ therefore has an interior
+terminal zero. That zero cannot remain regular, or the implicit function
+theorem would extend the branch. Thus
+$ED=0$ and $ED_{\Nc}=0$ there; under the generic transversality conditions
+$ED_{\Nc\Nc}\neq0$ and $ED_{\ia}\neq0$, the terminal point is a saddle-node.
+By condition (c), past $\ia^{*}$ no interior attractor exists and adaptive
+dynamics converge to the corner,
+which is locally absorbing for every $\ia$ by Proposition \ref{prop:corner}(ii)
+--- the exponent $\gamma(\sigma-1)$ in \eqref{eq:cornered} does not depend on
+$(\theta,p_m)$. Consequently a reduction of $\ia$ below $\ia^{*}$ leaves the
+economy inside the corner's basin $[0,N^{U}(\ia))$; only a displacement of
+$\Nc$ above $N^{U}(\ia)$ restores the cluster. \hfill$\square$
+
+\subsection{Proof of Proposition \ref{prop:external}}
+The fold $(N^{*},\ia^{*})$ solves $ED=0$, $ED_{\Nc}=0$. Total differentiation
+with respect to $b$ along the fold manifold and elimination of $dN$ using
+$ED_{\Nc}=0$ give $d\ia^{*}/db=-ED_b/ED_\ia$ at the fold. Since $b$ enters only
+through income, $ED_b=\partial(\sd S_X)/\partial I\cdot\partial I/\partial b
+=-\sd\eta<0$ for $\eta>0$, and $ED_\ia<0$ on $[0,\bar\eta)$ by the argument of
+Proposition \ref{prop:erosion}. Hence $d\ia^{*}/db<0$. The ceiling statement
+follows because stable-branch coordination employment is continuous and
+decreasing in $b$ (again $ED_b<0$ and $ED_{\Nc}<0$), and the branch itself
+terminates earlier. \hfill$\square$
+
+\subsection{Proof of Proposition \ref{prop:mu}(i)--(ii)}
+\emph{(i)} With $\mu>0$ the wage fixed point reads
+$w\big(1+\theta\mu m/(a_c\Nc^{\gamma})\big)=m\big(1-\theta(1-\mu)\PX(w)\big)$.
+As $\Nc\downarrow0$ the bracket on the left diverges unless $w\to0$ at rate
+$\Nc^{\gamma}$; the ratio $p_d=w/(a_c\Nc^{\gamma})$ then converges to the
+unique $p_d^{0}>0$ solving
+\[
+\theta\big[\mu\,p_d^{0}+(1-\mu)\PX(p_d^{0})\big]=1 ,
+\]
+which exists because the left side is continuous, strictly increasing in
+$p_d$, equal to $\theta(1-\mu)\PX(0)<1$ at zero, and unbounded. Economically:
+as the essential local input grows scarce, its price is bid up until
+compliance exhausts unit revenue. The value of demand for the domestic variety
+then satisfies $ED(\Nc)\ge \mu\theta p_d^{0}A_g(1+o(1))-w\Nc\to
+\mu\theta p_d^{0}A_g>0$, so $ED>0$ near the corner: the collapsed regime is an
+interior equilibrium $N^{L}>0$ (the smallest zero of $ED$), not the corner.
+\emph{(ii)} On any compact interval of $\Nc$ bounded away from zero, $ED$ is
+jointly continuous in $(\Nc,\mu)$ and converges uniformly to the $\mu=0$
+function as $\mu\to0$; the two interior zeros of the bistable configuration at
+$\mu=0$ (transversal by genericity) therefore persist for $\mu$ small, and
+together with $N^{L}$ they form a three-root structure. If the low and middle
+roots merge at some $\ia^{**}$ inside the domain, reversal of $\ia$ below
+$\ia^{**}$ restores the cluster; whether such an in-domain merge occurs is a
+quantitative matter addressed numerically in Section~\ref{sec:quant}.
+\hfill$\square$
+
+\subsection{Proof of Proposition \ref{prop:incidence}}
+The feasible set $\{f\in\mathbb{R}_{+}^{T}:\sum_t f_t=D\}$ is convex and
+compact; $\sum_t c(f_t)$ is strictly convex on it, so the minimizer is unique.
+By symmetry it is the constant path: for any $f$ with $f_i\neq f_j$, replacing
+both entries by their mean lowers cost by strict convexity (Jensen). Any
+concentrated path differs from the constant path on a set of positive measure
+and therefore costs strictly more. \hfill$\square$
+
+\section{Robustness of the Computational Illustration}\label{app:robust}
+Table~\ref{tab:sweep} summarizes the threshold sweep: 280 $(\gamma,\sigma)$
+cells across seven variants of the baseline. In each cell, fold existence is
+determined by tracing the full equilibrium correspondence over
+$\ia\in[0,1]$ and testing for multiplicity of interior equilibria.
+
+\begin{table}[h]
+\centering
+\caption{Threshold sweep: does $\gamma(\sigma-1)>1$ predict fold existence?}
+\label{tab:sweep}
+\input{../results/tables/sensitivity_summary.tex}
+\end{table}
+
+Every discrepant cell is classified by an automated audit
+(\texttt{scripts/discrepancy\_audit.py}, results in
+\texttt{discrepancy\_audit.csv}); none contradicts the classification
+of Proposition~\ref{prop:corner}, and none is left unexplained. Of the 16
+cells above the curve without a detected fold: \emph{eleven} are knife-edge
+cases ($\gamma(\sigma-1)=1.05$) in which the leading-order estimate of the
+unstable root, obtained from the corner asymptotics of Lemma~\ref{lem:corner} as
+$N^{U}=(w_0/\kappa\bar S)^{1/(\gamma(\sigma-1)-1)}$, lies between $10^{-66}$
+and $10^{-29}$ --- the implied root is representable in double precision but
+far below the practical resolution of the equilibrium grid; \emph{four}
+display bistability that persists at $\ia=1$, so no
+collapse occurs within the normalized range (condition (b) of
+Proposition~\ref{prop:fold} fails, not the threshold); and \emph{one} has no
+cluster equilibrium even at $\ia=0$ (condition (a) fails: with $\tau_0=1.6$,
+$\gamma=0.9$, $\sigma=6$ the economy starts already tipped, and the
+correspondence is single-valued because only the corner regime exists).
+
+Fold locations reported in the text are computed by solving the tangency
+system $ED=0$, $ED_{\Nc}=0$ directly, with numerical continuation in $b$
+(\texttt{scripts/fold\_continuation.py}); grid-based detection agrees with the
+tangency solution to within one grid step throughout.
+
+\section{Automation as Supplier Productivity}\label{app:ac}
+Section~\ref{sec:model} distinguishes two readings of the automation margin:
+a lower requirement for purchased coordination services ($\theta$, the
+baseline) and higher productivity of coordination \emph{suppliers} ($a_c$).
+This appendix isolates the second: $a_c(\ia)=e^{0.7\ia}$ --- a doubling of
+supplier productivity over the range --- with $\theta$ and $\tau$ held at
+their initial values (\texttt{scripts/ac\_shock.py},
+\texttt{ac\_shock\_paths.csv}).
+
+Three results. First, the absorption boundary is unchanged: $a_c$ does not
+enter the corner exponent $\gamma(\sigma-1)$ of Lemma~\ref{lem:corner}. It
+does enter the coefficient: $\kappa$ rises with $a_c$, so the asymptotic
+unstable root $N^{U}=(w_0/\kappa\bar S)^{1/(\gamma(\sigma-1)-1)}$ falls ---
+in the fold configuration it collapses from $2\times10^{-5}$ toward zero as
+$a_c$ doubles. Domestic supplier productivity growth \emph{shrinks} the
+collapsed regime's basin: it works against tipping. Second, the
+total coordination wage bill still erodes, but gently: a doubling of
+$a_c$ reduces $w\Nc$ by $9$--$12$ percent across configurations (fewer
+workers are needed to satisfy an unchanged requirement). Third, the trade
+implication is the opposite of the tradability margin: the home share
+\emph{rises} (from $0.92$ to $0.99$ in the fold configuration) as the
+domestic variety gets cheaper.
+
+The reading matters, then, not for whether AI erodes the coordination wage
+bill --- it does under both --- but for the regime dynamics: the
+destabilizing content of AI operates through the requirement margin $\theta$
+and through \emph{foreign} adoption, since foreign supplier-productivity
+growth lowers $p_m$ and is isomorphic to the tradability margin already
+modeled. Domestic supplier productivity alone erodes slowly and stabilizes.
+
+\end{document}

@@ -1,0 +1,17 @@
+variant,gamma,sigma,gs_index,max_multiplicity_fine,roots_at_IA0,roots_at_IA1,min_asymptotic_NU,classification
+baseline,0.3,5.0,1.2,2,1,2,7.341e-15,B: bistability persists at IA=1 (condition (b) fails)
+baseline,0.7,2.5,1.05,1,1,1,3.745e-37,A-asymptotic: knife-edge; leading-order unstable root N^U~3.7e-37 below practical grid resolution
+logistic_paths,0.3,4.5,1.05,1,1,1,4.447e-52,A-asymptotic: knife-edge; leading-order unstable root N^U~4.4e-52 below practical grid resolution
+omega=0.60,0.3,4.5,1.05,1,1,1,3.133e-46,A-asymptotic: knife-edge; leading-order unstable root N^U~3.1e-46 below practical grid resolution
+omega=0.80,0.3,4.5,1.05,1,1,1,5.68e-60,A-asymptotic: knife-edge; leading-order unstable root N^U~5.7e-60 below practical grid resolution
+omega=0.80,0.45,3.5,1.125,2,1,2,3.584e-21,B: bistability persists at IA=1 (condition (b) fails)
+omega=0.80,0.6,2.75,1.05,1,1,1,3.026e-50,A-asymptotic: knife-edge; leading-order unstable root N^U~3.0e-50 below practical grid resolution
+eta=0.25,0.3,4.5,1.05,1,1,1,2.666e-53,A-asymptotic: knife-edge; leading-order unstable root N^U~2.7e-53 below practical grid resolution
+eta=0.25,0.45,3.5,1.125,2,1,2,7.081e-18,B: bistability persists at IA=1 (condition (b) fails)
+eta=0.25,0.6,2.75,1.05,1,1,1,2.501e-38,A-asymptotic: knife-edge; leading-order unstable root N^U~2.5e-38 below practical grid resolution
+tau0=1.6,0.3,4.5,1.05,1,1,1,2.919e-40,A-asymptotic: knife-edge; leading-order unstable root N^U~2.9e-40 below practical grid resolution
+tau0=1.6,0.6,2.75,1.05,1,1,1,8.942e-29,A-asymptotic: knife-edge; leading-order unstable root N^U~8.9e-29 below practical grid resolution
+tau0=1.6,0.9,6.0,4.5,0,0,0,0.1806,C: no cluster equilibrium at IA=0 (condition (a) fails)
+theta0=0.18,0.3,4.5,1.05,1,1,1,4.232e-66,A-asymptotic: knife-edge; leading-order unstable root N^U~4.2e-66 below practical grid resolution
+theta0=0.18,0.45,3.5,1.125,2,1,2,3.912e-23,B: bistability persists at IA=1 (condition (b) fails)
+theta0=0.18,0.6,2.75,1.05,1,1,1,7.755e-55,A-asymptotic: knife-edge; leading-order unstable root N^U~7.8e-55 below practical grid resolution
