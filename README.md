@@ -22,6 +22,7 @@ results/figures/  final figures (vector PDF and PNG mirrors)
 results/tables/   LaTeX table used in the paper
 results/*.csv     numerical outputs behind the figures and reported statistics
 MODEL_SPEC.md     development and verification log
+RELEASE_NOTES.md  changes and validation for the public working-paper release
 requirements.txt  Python dependencies
 ```
 
